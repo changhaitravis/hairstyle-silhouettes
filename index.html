@@ -98,7 +98,24 @@
       </button>
 
       <div class="modal-visual">
+        <div class="view-tabs" role="tablist" aria-label="Hairstyle viewing angle" id="modalViewTabs">
+          <button type="button" role="tab" class="view-tab-btn" data-view="front" aria-selected="true">Front</button>
+          <button type="button" role="tab" class="view-tab-btn" data-view="side" aria-selected="false">Side</button>
+          <button type="button" role="tab" class="view-tab-btn" data-view="back" aria-selected="false">Back</button>
+        </div>
         <div class="modal-visual-svg" id="modalSvgWrap"></div>
+        <div class="view-flip-row" id="modalFlipRow" style="display:none;">
+          <button type="button" class="view-flip-btn" id="modalFlipBtn" aria-label="Flip left and right side profile">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <span id="modalFlipLabel">Left / Right</span>
+          </button>
+          <span class="view-note" id="modalViewNote"></span>
+        </div>
         <div class="modal-nav">
           <button type="button" class="nav-btn" id="modalPrev" aria-label="Previous hairstyle">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -199,6 +216,8 @@
   <script src="js/data-men.js"></script>
   <script src="js/data-unisex.js"></script>
   <script src="js/data-curly.js"></script>
+  <script src="js/views-side.js"></script>
+  <script src="js/views-back.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
