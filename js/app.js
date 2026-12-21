@@ -23,6 +23,8 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
       category: "All",
       search: "",
       activeModalId: null,
+      activeView: "front",
+      sideFacing: "right",
       filtersOpen: window.innerWidth >= 720,
       moreFiltersOpen: false,
       facets: {
@@ -58,7 +60,12 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
       themeMeta: document.getElementById("theme-color-meta"),
       modal: document.getElementById("detailModal"),
       modalClose: document.getElementById("modalClose"),
+      modalViewTabs: document.getElementById("modalViewTabs"),
       modalSvgWrap: document.getElementById("modalSvgWrap"),
+      modalFlipRow: document.getElementById("modalFlipRow"),
+      modalFlipBtn: document.getElementById("modalFlipBtn"),
+      modalFlipLabel: document.getElementById("modalFlipLabel"),
+      modalViewNote: document.getElementById("modalViewNote"),
       modalPrev: document.getElementById("modalPrev"),
       modalNext: document.getElementById("modalNext"),
       modalCounter: document.getElementById("modalCounter"),
@@ -254,7 +261,7 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
         const cBadge = getCultureBadge(item.origin);
         return `
           <button type="button" class="card" data-id="${item.id}" aria-label="View styling notes for ${item.name}">
-            <div class="svg-stage">${item.svg}</div>
+            <div class="svg-stage"><span class="card-views-badge" aria-hidden="true">3 views</span>${item.svg}</div>
             <div class="card-body">
               <div class="card-top-row">
                 <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
@@ -284,6 +291,36 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
       renderGallery();
     }
 
+    function renderModalView(item) {
+      if (!item) return;
+      const view = state.activeView;
+      if (dom.modalViewTabs) {
+        dom.modalViewTabs.querySelectorAll(".view-tab-btn").forEach((btn) => {
+          btn.setAttribute("aria-selected", btn.dataset.view === view ? "true" : "false");
+        });
+      }
+
+      if (view === "side" && typeof window.getSideViewSvg === "function") {
+        dom.modalSvgWrap.innerHTML = window.getSideViewSvg(item, state.sideFacing);
+        const asymNotes = (window.ASYMMETRIC_SIDE_NOTES && window.ASYMMETRIC_SIDE_NOTES[item.id]) || null;
+        if (asymNotes) {
+          dom.modalFlipRow.style.display = "flex";
+          dom.modalFlipLabel.textContent = state.sideFacing === "right" ? "Flip to Left" : "Flip to Right";
+          dom.modalViewNote.textContent = state.sideFacing === "right" ? asymNotes.right : asymNotes.left;
+        } else {
+          dom.modalFlipRow.style.display = "flex";
+          dom.modalFlipLabel.textContent = state.sideFacing === "right" ? "Face Left" : "Face Right";
+          dom.modalViewNote.textContent = "Symmetric side profile";
+        }
+      } else if (view === "back" && typeof window.getBackViewSvg === "function") {
+        dom.modalSvgWrap.innerHTML = window.getBackViewSvg(item);
+        dom.modalFlipRow.style.display = "none";
+      } else {
+        dom.modalSvgWrap.innerHTML = item.svg;
+        dom.modalFlipRow.style.display = "none";
+      }
+    }
+
     function openModal(id) {
       const visible = getFilteredStyles();
       const idx = visible.findIndex((item) => item.id === id);
@@ -291,7 +328,8 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
       if (!item) return;
 
       state.activeModalId = item.id;
-      dom.modalSvgWrap.innerHTML = item.svg;
+      state.sideFacing = "right";
+      renderModalView(item);
       dom.modalTitle.textContent = item.name;
       dom.modalBadgeRow.innerHTML = `
         <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
@@ -445,6 +483,25 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
       openModal(card.dataset.id);
     });
 
+    if (dom.modalViewTabs) {
+      dom.modalViewTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".view-tab-btn");
+        if (!btn || !state.activeModalId) return;
+        state.activeView = btn.dataset.view;
+        const item = HAIRSTYLES.find((h) => h.id === state.activeModalId);
+        renderModalView(item);
+      });
+    }
+
+    if (dom.modalFlipBtn) {
+      dom.modalFlipBtn.addEventListener("click", () => {
+        if (!state.activeModalId) return;
+        state.sideFacing = state.sideFacing === "right" ? "left" : "right";
+        const item = HAIRSTYLES.find((h) => h.id === state.activeModalId);
+        renderModalView(item);
+      });
+    }
+
     dom.modalClose.addEventListener("click", closeModal);
     dom.modalPrev.addEventListener("click", () => stepModal(-1));
     dom.modalNext.addEventListener("click", () => stepModal(1));
@@ -455,6 +512,13 @@ const CATEGORIES = ["All", "Women", "Men", "Unisex", "Curly & Textured"];
       if (e.key === "Escape") closeModal();
       if (e.key === "ArrowLeft") stepModal(-1);
       if (e.key === "ArrowRight") stepModal(1);
+      if (e.key === "1") { state.activeView = "front"; renderModalView(HAIRSTYLES.find((h) => h.id === state.activeModalId)); }
+      if (e.key === "2") { state.activeView = "side"; renderModalView(HAIRSTYLES.find((h) => h.id === state.activeModalId)); }
+      if (e.key === "3") { state.activeView = "back"; renderModalView(HAIRSTYLES.find((h) => h.id === state.activeModalId)); }
+      if ((e.key === "f" || e.key === "F") && state.activeView === "side") {
+        state.sideFacing = state.sideFacing === "right" ? "left" : "right";
+        renderModalView(HAIRSTYLES.find((h) => h.id === state.activeModalId));
+      }
     });
 
     dom.themeToggle.addEventListener("click", () => {
