@@ -6,877 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f7f5f0" id="theme-color-meta" />
-  <title>Hairstyle Silhouettes — Lookbook &amp; Cut Guide</title>
-  <style>
-    :root {
-      --bg: #f7f5f0;
-      --surface: #ffffff;
-      --surface-elevated: #fcfbf8;
-      --surface-muted: #eeeae2;
-      --ink: #19191d;
-      --ink-secondary: #585761;
-      --ink-tertiary: #84828d;
-      --border: #e3ded4;
-      --border-strong: #cfc9bc;
-      --accent: #b85d43;
-      --accent-soft: rgba(184, 93, 67, 0.11);
-      --accent-ink: #ffffff;
-      --guide-stroke: #c4bdb0;
-      --guide-fill: #f0ece4;
-      --hair-fill: rgba(25, 25, 29, 0.08);
-      --hair-stroke: #19191d;
-      --hair-detail: rgba(25, 25, 29, 0.42);
-      --shadow-sm: 0 1px 2px rgba(20, 18, 15, 0.04), 0 4px 12px rgba(20, 18, 15, 0.03);
-      --shadow-lg: 0 24px 60px rgba(20, 18, 15, 0.18), 0 4px 16px rgba(20, 18, 15, 0.08);
-      --badge-women-bg: #f3e4df;
-      --badge-women-ink: #8f3f2a;
-      --badge-men-bg: #e1e8ed;
-      --badge-men-ink: #2c4a5e;
-      --badge-unisex-bg: #e4ebe2;
-      --badge-unisex-ink: #345230;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
-      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    [data-theme="dark"] {
-      --bg: #111114;
-      --surface: #19191e;
-      --surface-elevated: #202027;
-      --surface-muted: #26262e;
-      --ink: #f2efe9;
-      --ink-secondary: #a8a6b0;
-      --ink-tertiary: #797782;
-      --border: #2a2a33;
-      --border-strong: #3d3d49;
-      --accent: #e08266;
-      --accent-soft: rgba(224, 130, 102, 0.15);
-      --accent-ink: #141210;
-      --guide-stroke: #464654;
-      --guide-fill: #222229;
-      --hair-fill: rgba(242, 239, 233, 0.11);
-      --hair-stroke: #f2efe9;
-      --hair-detail: rgba(242, 239, 233, 0.45);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.6), 0 4px 18px rgba(0, 0, 0, 0.4);
-      --badge-women-bg: rgba(224, 130, 102, 0.18);
-      --badge-women-ink: #f3ab94;
-      --badge-men-bg: rgba(120, 168, 200, 0.18);
-      --badge-men-ink: #9ec8e4;
-      --badge-unisex-bg: rgba(138, 184, 132, 0.18);
-      --badge-unisex-ink: #a9d3a3;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100dvh;
-      transition: background-color 220ms ease, color 220ms ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding-top: env(safe-area-inset-top);
-    }
-
-    .header-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: var(--ink);
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-text p {
-      margin: 1px 0 0;
-      font-size: 0.78rem;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .theme-toggle {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: var(--radius-pill);
-      height: 40px;
-      padding: 0 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 550;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-elevated);
-    }
-
-    .theme-toggle:active {
-      transform: scale(0.97);
-    }
-
-    .theme-toggle svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .main-container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 20px 20px calc(48px + env(safe-area-inset-bottom));
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .tabs-scroll {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 2px;
-      max-width: 100%;
-    }
-
-    .tabs-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      border-radius: var(--radius-pill);
-      min-height: 40px;
-      padding: 0 15px;
-      font-size: 0.87rem;
-      font-weight: 550;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all var(--transition);
-    }
-
-    .tab-btn:hover {
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
-
-    .tab-btn[aria-selected="true"] {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .tab-count {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-muted);
-      color: var(--ink-secondary);
-      transition: all var(--transition);
-    }
-
-    .tab-btn[aria-selected="true"] .tab-count {
-      background: color-mix(in srgb, var(--bg) 20%, transparent);
-      color: var(--bg);
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 240px;
-      max-width: 340px;
-      min-width: 200px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--ink-tertiary);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 38px 0 38px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .search-input::placeholder {
-      color: var(--ink-tertiary);
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--surface-muted);
-      color: var(--ink-secondary);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    .search-clear:hover {
-      color: var(--ink);
-    }
-
-    .results-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-      color: var(--ink-secondary);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      appearance: none;
-      text-align: left;
-      font: inherit;
-      color: inherit;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: 0 8px 24px rgba(20, 18, 15, 0.08);
-    }
-
-    [data-theme="dark"] .card:hover {
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-    }
-
-    .card:active {
-      transform: translateY(0) scale(0.985);
-    }
-
-    .card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .svg-stage {
-      width: 100%;
-      aspect-ratio: 10 / 10.6;
-      border-radius: var(--radius-md);
-      background: var(--surface-elevated);
-      border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
-      display: grid;
-      place-items: center;
-      padding: 10px;
-      overflow: hidden;
-    }
-
-    .svg-stage svg {
-      width: 100%;
-      height: 100%;
-      max-width: 196px;
-      max-height: 210px;
-      display: block;
-    }
-
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.7rem;
-      font-weight: 650;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    .badge-women {
-      background: var(--badge-women-bg);
-      color: var(--badge-women-ink);
-    }
-
-    .badge-men {
-      background: var(--badge-men-bg);
-      color: var(--badge-men-ink);
-    }
-
-    .badge-unisex {
-      background: var(--badge-unisex-bg);
-      color: var(--badge-unisex-ink);
-    }
-
-    .maintenance-dot {
-      font-size: 0.74rem;
-      color: var(--ink-tertiary);
-      white-space: nowrap;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-    }
-
-    .card-subtitle {
-      margin: 0;
-      font-size: 0.81rem;
-      color: var(--ink-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 56px 24px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-    }
-
-    .empty-state h2 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
-    .empty-state p {
-      margin: 0 0 18px;
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
-    }
-
-    .btn-secondary {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
-      color: var(--ink);
-      border-radius: var(--radius-pill);
-      height: 40px;
-      padding: 0 18px;
-      font-size: 0.86rem;
-      font-weight: 550;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .btn-secondary:hover {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    /* SVG shared classes */
-    .sil-head {
-      fill: var(--guide-fill);
-      stroke: var(--guide-stroke);
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .sil-shoulders {
-      fill: none;
-      stroke: var(--guide-stroke);
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .sil-hair {
-      fill: var(--hair-fill);
-      stroke: var(--hair-stroke);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .sil-detail {
-      fill: none;
-      stroke: var(--hair-detail);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .sil-ear {
-      fill: var(--guide-fill);
-      stroke: var(--guide-stroke);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .sil-fade {
-      fill: none;
-      stroke: var(--hair-detail);
-      stroke-width: 1.3;
-      stroke-dasharray: 2 4;
-      stroke-linecap: round;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(12, 12, 16, 0.56);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 200ms ease, visibility 200ms ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 780px;
-      max-height: min(90dvh, 720px);
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: var(--shadow-lg);
-      display: grid;
-      grid-template-columns: minmax(250px, 0.92fr) 1.08fr;
-      transform: translateY(14px) scale(0.98);
-      transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      position: relative;
-    }
-
-    .modal-backdrop.open .modal-dialog {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 3;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .modal-close:hover {
-      background: var(--surface-muted);
-      border-color: var(--border-strong);
-    }
-
-    .modal-visual {
-      background: var(--surface-elevated);
-      border-right: 1px solid var(--border);
-      padding: 28px 24px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .modal-visual-svg {
-      width: 100%;
-      max-width: 260px;
-      aspect-ratio: 10 / 11;
-      display: grid;
-      place-items: center;
-    }
-
-    .modal-visual-svg svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .modal-nav {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .nav-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: var(--radius-pill);
-      height: 36px;
-      padding: 0 13px;
-      font-size: 0.82rem;
-      font-weight: 550;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .nav-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-muted);
-    }
-
-    .nav-counter {
-      font-size: 0.78rem;
-      color: var(--ink-tertiary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .modal-content {
-      padding: 28px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .modal-header {
-      padding-right: 36px;
-    }
-
-    .modal-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .length-pill {
-      font-size: 0.72rem;
-      font-weight: 550;
-      color: var(--ink-secondary);
-      background: var(--surface-muted);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-    }
-
-    .note-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .note-label {
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .note-text {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .shape-chip {
-      font-size: 0.8rem;
-      font-weight: 550;
-      color: var(--ink);
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-    }
-
-    .note-divider {
-      height: 1px;
-      background: var(--border);
-    }
-
-    .maintenance-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-box {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-    }
-
-    .stat-box-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-tertiary);
-      margin-bottom: 2px;
-    }
-
-    .stat-box-value {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .tip-box {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--accent-soft);
-      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-    }
-
-    .tip-box .note-label {
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .tip-box p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--ink);
-      line-height: 1.5;
-    }
-
-    @media (max-width: 720px) {
-      .header-inner {
-        padding: 12px 16px;
-      }
-
-      .theme-label {
-        display: none;
-      }
-
-      .theme-toggle {
-        width: 40px;
-        padding: 0;
-        justify-content: center;
-      }
-
-      .main-container {
-        padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
-      }
-
-      .controls-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-      }
-
-      .search-wrap {
-        max-width: none;
-        flex: none;
-      }
-
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .card {
-        padding: 10px 10px 13px;
-        border-radius: 15px;
-      }
-
-      .card-title {
-        font-size: 0.92rem;
-      }
-
-      .card-subtitle {
-        font-size: 0.77rem;
-      }
-
-      .modal-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-
-      .modal-dialog {
-        grid-template-columns: 1fr;
-        max-height: 92dvh;
-        border-radius: 22px 22px 0 0;
-        border-bottom: none;
-        transform: translateY(28px);
-      }
-
-      .modal-visual {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 20px 20px 14px;
-      }
-
-      .modal-visual-svg {
-        max-width: 195px;
-      }
-
-      .modal-content {
-        padding: 20px 20px calc(28px + env(safe-area-inset-bottom));
-      }
-    }
-
-    @media (max-width: 370px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>Hairstyle Silhouettes — 85-Style Lookbook &amp; Cut Guide</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="app-header">
@@ -893,7 +24,7 @@
         </div>
         <div class="brand-text">
           <h1>Hairstyle Silhouettes</h1>
-          <p>Clean outline lookbook &amp; styling guide</p>
+          <p>85-style global lookbook &amp; cut guide</p>
         </div>
       </div>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -910,33 +41,48 @@
   </header>
 
   <main class="main-container">
-    <section class="controls-bar" aria-label="Filter and search hairstyles">
+    <section class="top-controls" aria-label="Primary category tabs and search">
       <div class="tabs-scroll" role="tablist" aria-label="Hairstyle categories" id="categoryTabs"></div>
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search cuts, face shapes, length..."
-          aria-label="Search hairstyles"
-          autocomplete="off"
-        />
-        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
+      <div class="search-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search cuts, origin, face shape..."
+            aria-label="Search hairstyles"
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="filter-toggle-btn active" id="filterToggleBtn" aria-expanded="true" aria-controls="facetsPanel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filters</span>
+          <span class="filter-badge-count" id="activeFilterBadge">0</span>
         </button>
       </div>
     </section>
 
+    <section class="facets-panel" id="facetsPanel" aria-label="Multi-facet filters"></section>
+    <div class="active-pills" id="activePills" aria-label="Active filter tags"></div>
+
     <div class="results-meta">
-      <span id="resultsCount">Showing 10 silhouettes</span>
-      <span>Tap any cut for styling notes</span>
+      <div class="active-filters-bar">
+        <span id="resultsCount">Showing 85 silhouettes</span>
+        <button type="button" class="clear-all-link" id="clearAllBtn" style="display:none;">Clear all filters</button>
+      </div>
+      <span>Tap any cut for full styling &amp; origin notes</span>
     </div>
 
     <section class="grid" id="galleryGrid" aria-live="polite"></section>
@@ -958,7 +104,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             Prev
           </button>
-          <span class="nav-counter" id="modalCounter">1 / 10</span>
+          <span class="nav-counter" id="modalCounter">1 / 85</span>
           <button type="button" class="nav-btn" id="modalNext" aria-label="Next hairstyle">
             Next
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -968,19 +114,57 @@
 
       <div class="modal-content">
         <div class="modal-header">
-          <div class="modal-meta-row">
-            <span class="badge" id="modalCategoryBadge"></span>
-            <span class="length-pill" id="modalLength"></span>
-          </div>
+          <div class="modal-meta-row" id="modalBadgeRow"></div>
           <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+
+        <div class="modal-facets-grid">
+          <div class="facet-kv">
+            <span class="facet-kv-label">Hair Length</span>
+            <span class="facet-kv-value" id="modalFacetLength"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Gender</span>
+            <span class="facet-kv-value" id="modalFacetGender"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Culture / Origin</span>
+            <span class="facet-kv-value" id="modalFacetOrigin"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Hair Type</span>
+            <span class="facet-kv-value" id="modalFacetHairType"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Bangs / Fringe</span>
+            <span class="facet-kv-value" id="modalFacetBangs"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Hair Thickness</span>
+            <span class="facet-kv-value" id="modalFacetThickness"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Era / Vibe</span>
+            <span class="facet-kv-value" id="modalFacetVibe"></span>
+          </div>
+          <div class="facet-kv">
+            <span class="facet-kv-label">Side Style</span>
+            <span class="facet-kv-value" id="modalFacetSideStyle"></span>
+          </div>
+          <div class="facet-kv" style="grid-column: 1 / -1;">
+            <span class="facet-kv-label">Protective / Styling Method</span>
+            <span class="facet-kv-value" id="modalFacetMethod"></span>
+          </div>
+        </div>
+
+        <div class="culture-note-box" id="modalCultureNoteWrap" style="display:none;">
+          <strong>Cultural Context:</strong> <span id="modalCultureNote"></span>
         </div>
 
         <div class="note-block">
           <span class="note-label">Cut Description</span>
           <p class="note-text" id="modalDescription"></p>
         </div>
-
-        <div class="note-divider"></div>
 
         <div class="note-block">
           <span class="note-label">Best Face Shapes</span>
@@ -995,11 +179,11 @@
               <span class="stat-box-value" id="modalMaintenanceLevel"></span>
             </div>
             <div class="stat-box">
-              <span class="stat-box-label">Trim Cycle</span>
+              <span class="stat-box-label">Upkeep / Cycle</span>
               <span class="stat-box-value" id="modalTrimCycle"></span>
             </div>
           </div>
-          <p class="note-text" id="modalMaintenanceNotes" style="margin-top:4px;"></p>
+          <p class="note-text" id="modalMaintenanceNotes" style="margin-top:3px;"></p>
         </div>
 
         <div class="tip-box">
@@ -1009,512 +193,12 @@
       </div>
     </div>
   </div>
-
-  <script>
-    const HEAD_BASE = `
-      <path class="sil-shoulders" d="M40 206 C46 184 68 175 84 168 L84 148 M160 206 C154 184 132 175 116 168 L116 148" />
-      <path class="sil-head" d="M68 96 C68 62 82 48 100 48 C118 48 132 62 132 96 C132 126 119 148 100 148 C81 148 68 126 68 96 Z" />
-    `;
-
-    const EARS = `
-      <path class="sil-ear" d="M68 93 C61 92 60 110 69 113" />
-      <path class="sil-ear" d="M132 93 C139 92 140 110 131 113" />
-    `;
-
-    const HAIRSTYLES = [
-      {
-        id: "classic-bob",
-        name: "Classic Bob",
-        category: "Women",
-        length: "Chin-length",
-        maintenanceLevel: "Medium",
-        trimCycle: "Every 6–8 weeks",
-        faceShapes: ["Oval", "Heart", "Square"],
-        summary: "Clean chin-grazing blunt perimeter with balanced volume and crisp lines.",
-        description: "A timeless, even-length cut sitting right at the jawline. Its sharp horizontal baseline emphasizes the neck and cheekbones while keeping the crown smooth and controlled. Works cleanly with a crisp center part or soft side shift.",
-        maintenanceNotes: "Regular trims prevent the ends from flipping outward as they hit the shoulders. Straight to slightly wavy hair styles quickest.",
-        tip: "Blow-dry with a medium round brush angled slightly inward at the ends, then finish with a light smoothing serum to lock in the geometric silhouette.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Classic Bob hairstyle silhouette">
-            ${HEAD_BASE}
-            <path class="sil-hair" d="M100 32 C62 32 48 62 47 104 C46 128 44 143 46 150 C52 152 62 151 74 147 C70 132 69 112 69 90 C69 72 80 62 100 58 C120 62 131 72 131 90 C131 112 130 132 126 147 C138 151 148 152 154 150 C156 143 154 128 153 104 C152 62 138 32 100 32 Z" />
-            <path class="sil-detail" d="M100 33 C100 41 100 50 100 58" />
-            <path class="sil-detail" d="M58 64 C55 96 54 124 56 146" />
-            <path class="sil-detail" d="M142 64 C145 96 146 124 144 146" />
-          </svg>
-        `
-      },
-      {
-        id: "pageboy",
-        name: "Pageboy",
-        category: "Women",
-        length: "Jaw to neck",
-        maintenanceLevel: "Medium–High",
-        trimCycle: "Every 5–7 weeks",
-        faceShapes: ["Oval", "Oblong", "Heart"],
-        summary: "Full blunt fringe paired with smooth dome volume and tucked-under ends.",
-        description: "Defined by its rounded, sculptural dome shape, thick straight-across bangs, and ends that curve decisively inward beneath the chin. Delivers a retro, sleek editorial outline with uninterrupted flow from crown to fringe.",
-        maintenanceNotes: "Bangs require quick trims between full cuts to keep them sitting cleanly above or at the brow line. Humidity control helps preserve the smooth curve.",
-        tip: "Use a wide barrel round brush (or low-heat flat iron bevel) to roll the bottom two inches underneath, sealing the tuck with cool air.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pageboy hairstyle silhouette">
-            ${HEAD_BASE}
-            <path class="sil-hair" d="M100 28 C58 28 43 60 44 106 C45 135 55 153 77 154 C74 144 71 130 70 112 L69 78 C79 75 90 74 100 74 C110 74 121 75 131 78 L130 112 C129 130 126 144 123 154 C145 153 155 135 156 106 C157 60 142 28 100 28 Z" />
-            <path class="sil-detail" d="M77 75 C77 62 79 52 82 44" />
-            <path class="sil-detail" d="M92 74 C92 61 93 51 95 43" />
-            <path class="sil-detail" d="M108 74 C108 61 107 51 105 43" />
-            <path class="sil-detail" d="M123 75 C123 62 121 52 118 44" />
-            <path class="sil-detail" d="M54 114 C56 135 62 145 72 149" />
-            <path class="sil-detail" d="M146 114 C144 135 138 145 128 149" />
-          </svg>
-        `
-      },
-      {
-        id: "pixie-cut",
-        name: "Pixie Cut",
-        category: "Women",
-        length: "Short",
-        maintenanceLevel: "High",
-        trimCycle: "Every 4–5 weeks",
-        faceShapes: ["Oval", "Heart", "Diamond"],
-        summary: "Cropped nape and ears with feathery, light volume across the crown.",
-        description: "A confident, low-bulk silhouette tapered close around the ears and nape while preserving longer, piecey texture on top. A soft swept fringe adds asymmetry and frames the brow and eyes without weighing down the face.",
-        maintenanceNotes: "Quick daily styling, but frequent salon visits are needed to maintain the crisp perimeter around the ears and neckline.",
-        tip: "Work a pea-sized matte paste or lightweight cream through dry roots at the crown to lift and separate the top fringe for airy definition.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pixie Cut hairstyle silhouette">
-            ${HEAD_BASE}
-            ${EARS}
-            <path class="sil-hair" d="M64 96 C59 80 61 54 75 41 C85 31 104 28 122 36 C135 42 142 57 140 76 C139 85 137 92 134 98 C131 88 128 77 120 71 C111 76 96 76 80 69 C76 78 72 88 68 100 C66 99 65 98 64 96 Z" />
-            <path class="sil-detail" d="M78 44 C90 48 106 54 123 64" />
-            <path class="sil-detail" d="M88 38 C104 42 120 49 131 59" />
-            <path class="sil-detail" d="M69 65 C79 62 94 61 112 67" />
-          </svg>
-        `
-      },
-      {
-        id: "layered-lob",
-        name: "Layered Lob",
-        category: "Women",
-        length: "Shoulder / Collarbone",
-        maintenanceLevel: "Low–Medium",
-        trimCycle: "Every 8–12 weeks",
-        faceShapes: ["Round", "Square", "Oval", "Heart"],
-        summary: "Collarbone-length cut with soft face-framing layers and fluid movement.",
-        description: "Short for long bob, the layered lob lands between the chin and collarbone with internal graduation that removes excess weight. Subtle stepped framing around the cheekbones softens angular jaws and elongates round faces.",
-        maintenanceNotes: "Grows out gracefully with minimal awkward stages, making it one of the most versatile medium-length outlines.",
-        tip: "Add loose bends through the mid-lengths only—leaving the top smooth and the last inch straight—for an effortless, modern finish.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layered Lob hairstyle silhouette">
-            ${HEAD_BASE}
-            <path class="sil-hair" d="M100 29 C60 29 45 58 43 102 C41 134 36 158 31 176 C44 181 58 182 70 176 C66 164 68 148 73 136 C68 122 68 104 71 84 C74 68 85 59 100 56 C115 59 126 68 129 84 C132 104 132 122 127 136 C132 148 134 164 130 176 C142 182 156 181 169 176 C164 158 159 134 157 102 C155 58 140 29 100 29 Z" />
-            <path class="sil-detail" d="M100 31 L100 56" />
-            <path class="sil-detail" d="M55 72 C53 108 51 140 42 170" />
-            <path class="sil-detail" d="M64 114 C61 134 57 148 50 158" />
-            <path class="sil-detail" d="M145 72 C147 108 149 140 158 170" />
-            <path class="sil-detail" d="M136 114 C139 134 143 148 150 158" />
-          </svg>
-        `
-      },
-      {
-        id: "buzz-cut",
-        name: "Buzz Cut",
-        category: "Men",
-        length: "Ultra-short",
-        maintenanceLevel: "Low",
-        trimCycle: "Every 2–3 weeks",
-        faceShapes: ["Oval", "Square", "Diamond"],
-        summary: "Uniform close-cropped silhouette following the natural shape of the skull.",
-        description: "Clipped tightly to an even guard length across the crown (or lightly tapered on the sides), the buzz cut produces a minimalist, architectural outline that highlights bone structure, brows, and jawline.",
-        maintenanceNotes: "Near-zero daily styling time. Easy to touch up at home or with quick barber maintenance every couple of weeks to keep lines sharp.",
-        tip: "Pair with a clean neck and temple taper (or a subtle #1 to #2 fade) to give the ultra-short silhouette crisp visual contrast.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buzz Cut hairstyle silhouette">
-            ${HEAD_BASE}
-            ${EARS}
-            <path class="sil-hair" d="M68 92 C66 64 78 44 100 44 C122 44 134 64 132 92 L129 92 C127 72 119 64 100 64 C81 64 73 72 71 92 Z" />
-            <path class="sil-fade" d="M71 78 C75 60 86 52 100 52 C114 52 125 60 129 78" />
-            <path class="sil-fade" d="M75 68 C82 57 90 54 100 54 C110 54 118 57 125 68" />
-          </svg>
-        `
-      },
-      {
-        id: "crew-cut",
-        name: "Crew Cut",
-        category: "Men",
-        length: "Short",
-        maintenanceLevel: "Low–Medium",
-        trimCycle: "Every 3–4 weeks",
-        faceShapes: ["Oval", "Square", "Round", "Heart"],
-        summary: "Tapered short sides rising to a slightly longer, neat flat-to-rounded top.",
-        description: "A structured classic combining closely faded sides and back with extra length across the top that gradually increases toward the front hairline. The front edge lifts slightly to add height without looking oversized.",
-        maintenanceNotes: "Very easy to wash and wear. Trims every 3 to 4 weeks preserve the clean transition between the tight sides and structured top.",
-        tip: "Run a touch of matte clay through the front third and brush lightly upward and slightly to the side for crisp separation.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crew Cut hairstyle silhouette">
-            ${HEAD_BASE}
-            ${EARS}
-            <path class="sil-hair" d="M67 93 C64 76 66 56 72 47 C77 39 87 37 100 37 C113 37 123 39 128 47 C134 56 136 76 133 93 L129 93 C128 76 123 64 116 61 C106 60 94 60 84 61 C77 64 72 76 71 93 Z" />
-            <path class="sil-detail" d="M84 54 C89 47 95 45 100 45 C106 45 112 47 117 54" />
-            <path class="sil-fade" d="M69 78 C71 67 74 60 77 56" />
-            <path class="sil-fade" d="M131 78 C129 67 126 60 123 56" />
-          </svg>
-        `
-      },
-      {
-        id: "pompadour",
-        name: "Pompadour",
-        category: "Men",
-        length: "Short sides, long top",
-        maintenanceLevel: "High",
-        trimCycle: "Every 3–4 weeks",
-        faceShapes: ["Round", "Square", "Oval"],
-        summary: "High, sculpted swept-back crown volume with cleanly tapered sides.",
-        description: "Defined by dramatic upward height at the front hairline that sweeps smoothly back over the crown. The sides are kept short or faded cleanly to amplify the vertical lift, making it ideal for balancing wider or rounder faces.",
-        maintenanceNotes: "Needs intentional daily blow-drying and hold product to keep the crest elevated throughout the day.",
-        tip: "Blow-dry damp hair straight up and back using a vent brush, then shape with a medium-to-strong matte pomade or classic sheen cream.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pompadour hairstyle silhouette">
-            ${HEAD_BASE}
-            ${EARS}
-            <path class="sil-hair" d="M67 93 C63 72 64 49 74 36 C82 25 97 19 114 23 C128 26 135 37 135 53 C135 66 135 80 133 93 L129 93 C128 76 125 65 119 60 C106 58 92 59 79 62 C74 67 71 78 70 93 Z" />
-            <path class="sil-detail" d="M78 52 C85 38 99 31 118 35" />
-            <path class="sil-detail" d="M84 56 C93 45 106 41 122 45" />
-            <path class="sil-detail" d="M74 44 C82 32 95 26 110 27" />
-            <path class="sil-fade" d="M68 80 L72 72" />
-            <path class="sil-fade" d="M132 80 L128 72" />
-          </svg>
-        `
-      },
-      {
-        id: "textured-crop",
-        name: "Textured Crop",
-        category: "Men",
-        length: "Short",
-        maintenanceLevel: "Low–Medium",
-        trimCycle: "Every 3–5 weeks",
-        faceShapes: ["Oval", "Square", "Heart", "Oblong"],
-        summary: "Short choppy forward fringe with messy layered crown and crisp faded sides.",
-        description: "A modern evolution of the French crop featuring a clean mid-to-low fade on the sides contrasted with heavily point-cut, textured hair pushed forward across the crown. The jagged fringe sits neatly across the upper forehead.",
-        maintenanceNotes: "Forgiving and quick to style—piecey texture looks better slightly lived-in rather than overly manicured.",
-        tip: "Dust a small amount of sea-salt spray or texture powder into dry hair and scrunch forward with your fingertips for effortless separation.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Textured Crop hairstyle silhouette">
-            ${HEAD_BASE}
-            ${EARS}
-            <path class="sil-hair" d="M66 93 C62 76 63 54 70 43 C74 37 82 34 89 35 C95 31 104 30 112 34 C120 33 128 38 131 46 C137 58 137 76 134 93 L130 93 C129 77 126 67 122 63 L117 70 L111 63 L103 71 L95 63 L87 70 L81 63 C75 68 72 77 70 93 Z" />
-            <path class="sil-detail" d="M84 44 C82 52 81 58 81 63" />
-            <path class="sil-detail" d="M98 40 C97 49 95 56 95 63" />
-            <path class="sil-detail" d="M113 41 C112 50 111 56 111 63" />
-            <path class="sil-fade" d="M68 80 C70 72 72 67 74 63" />
-            <path class="sil-fade" d="M132 80 C130 72 128 67 126 63" />
-          </svg>
-        `
-      },
-      {
-        id: "curtain-bangs",
-        name: "Curtain Bangs",
-        category: "Unisex",
-        length: "Medium",
-        maintenanceLevel: "Medium",
-        trimCycle: "Every 6–8 weeks",
-        faceShapes: ["Round", "Square", "Heart", "Oval"],
-        summary: "Center-parted sweeping fringe parting softly around both cheekbones.",
-        description: "A relaxed, universally flattering frame where longer bangs split neatly down the center and swoop outward along the temples into layered mid-length sides. Creates natural flow and softens strong brow or jaw angles.",
-        maintenanceNotes: "More forgiving to grow out than straight-across bangs because the swooping layers blend seamlessly into the sides.",
-        tip: "Dry the fringe forward first to remove cowlicks, then sweep each side away from the face over a round brush or large Velcro roller.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curtain Bangs hairstyle silhouette">
-            ${HEAD_BASE}
-            <path class="sil-hair" d="M100 31 C64 31 48 56 46 98 C45 124 44 148 49 162 C59 165 68 161 73 153 C68 139 68 122 69 102 C71 84 82 72 100 54 C118 72 129 84 131 102 C132 122 132 139 127 153 C132 161 141 165 151 162 C156 148 155 124 154 98 C152 56 136 31 100 31 Z" />
-            <path class="sil-detail" d="M100 32 C100 40 100 47 100 54" />
-            <path class="sil-detail" d="M100 46 C86 56 76 68 62 79" />
-            <path class="sil-detail" d="M100 46 C114 56 124 68 138 79" />
-            <path class="sil-detail" d="M58 84 C54 114 53 138 56 155" />
-            <path class="sil-detail" d="M142 84 C146 114 147 138 144 155" />
-          </svg>
-        `
-      },
-      {
-        id: "tapered-afro",
-        name: "Tapered Afro",
-        category: "Unisex",
-        length: "Short to medium crown",
-        maintenanceLevel: "Medium",
-        trimCycle: "Every 3–5 weeks",
-        faceShapes: ["Oval", "Round", "Heart", "Diamond"],
-        summary: "Full sculpted rounded crown with cleanly tapered temples and nape.",
-        description: "Celebrates natural coil volume with a bold, cloud-soft rounded upper silhouette that tapers down snugly around the ears and back of the neck. Balances height and structure while keeping the perimeter tidy and intentional.",
-        maintenanceNotes: "Regular moisturizing and occasional shaping trims keep the outer contour balanced and prevent dryness or uneven shrinkage.",
-        tip: "Hydrate coils with a leave-in conditioner and light oil, then gently pick at the roots only to lift the rounded halo without disturbing outer texture.",
-        svg: `
-          <svg viewBox="0 0 200 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tapered Afro hairstyle silhouette">
-            ${HEAD_BASE}
-            ${EARS}
-            <path class="sil-hair" d="M68 95 C64 89 58 84 57 74 C51 67 51 55 58 47 C59 36 68 27 80 26 C87 18 101 16 111 21 C123 19 135 26 139 37 C148 42 152 54 147 64 C148 75 142 84 134 90 L131 96 C128 77 119 64 100 63 C81 64 72 77 69 96 Z" />
-            <path class="sil-detail" d="M74 44 C78 39 85 38 90 42" />
-            <path class="sil-detail" d="M97 34 C102 30 110 31 114 36" />
-            <path class="sil-detail" d="M119 46 C125 43 132 45 134 51" />
-            <path class="sil-detail" d="M84 53 C90 49 98 50 103 54" />
-            <path class="sil-fade" d="M69 88 L72 79" />
-            <path class="sil-fade" d="M131 88 L128 79" />
-          </svg>
-        `
-      }
-    ];
-
-    const CATEGORIES = ["All", "Women", "Men", "Unisex"];
-
-    const state = {
-      category: "All",
-      search: "",
-      activeModalId: null
-    };
-
-    const dom = {
-      tabs: document.getElementById("categoryTabs"),
-      searchInput: document.getElementById("searchInput"),
-      searchClear: document.getElementById("searchClear"),
-      resultsCount: document.getElementById("resultsCount"),
-      grid: document.getElementById("galleryGrid"),
-      themeToggle: document.getElementById("themeToggle"),
-      themeIconSun: document.getElementById("themeIconSun"),
-      themeIconMoon: document.getElementById("themeIconMoon"),
-      themeLabel: document.getElementById("themeLabel"),
-      themeMeta: document.getElementById("theme-color-meta"),
-      modal: document.getElementById("detailModal"),
-      modalClose: document.getElementById("modalClose"),
-      modalSvgWrap: document.getElementById("modalSvgWrap"),
-      modalPrev: document.getElementById("modalPrev"),
-      modalNext: document.getElementById("modalNext"),
-      modalCounter: document.getElementById("modalCounter"),
-      modalCategoryBadge: document.getElementById("modalCategoryBadge"),
-      modalLength: document.getElementById("modalLength"),
-      modalTitle: document.getElementById("modalTitle"),
-      modalDescription: document.getElementById("modalDescription"),
-      modalFaceShapes: document.getElementById("modalFaceShapes"),
-      modalMaintenanceLevel: document.getElementById("modalMaintenanceLevel"),
-      modalTrimCycle: document.getElementById("modalTrimCycle"),
-      modalMaintenanceNotes: document.getElementById("modalMaintenanceNotes"),
-      modalTip: document.getElementById("modalTip")
-    };
-
-    function getFilteredStyles() {
-      const q = state.search.trim().toLowerCase();
-      return HAIRSTYLES.filter((item) => {
-        const matchesCat = state.category === "All" || item.category === state.category;
-        if (!matchesCat) return false;
-        if (!q) return true;
-        const haystack = [
-          item.name,
-          item.category,
-          item.length,
-          item.maintenanceLevel,
-          item.summary,
-          item.description,
-          item.faceShapes.join(" ")
-        ].join(" ").toLowerCase();
-        return haystack.includes(q);
-      });
-    }
-
-    function getBadgeClass(category) {
-      if (category === "Women") return "badge-women";
-      if (category === "Men") return "badge-men";
-      return "badge-unisex";
-    }
-
-    function renderTabs() {
-      dom.tabs.innerHTML = CATEGORIES.map((cat) => {
-        const count = cat === "All"
-          ? HAIRSTYLES.length
-          : HAIRSTYLES.filter((h) => h.category === cat).length;
-        const isSelected = state.category === cat;
-        return `
-          <button
-            type="button"
-            role="tab"
-            class="tab-btn"
-            aria-selected="${isSelected}"
-            data-category="${cat}"
-          >
-            <span>${cat}</span>
-            <span class="tab-count">${count}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function renderGallery() {
-      const items = getFilteredStyles();
-      const total = items.length;
-      dom.resultsCount.textContent = total === 1
-        ? "Showing 1 silhouette"
-        : `Showing ${total} silhouettes`;
-
-      if (total === 0) {
-        dom.grid.innerHTML = `
-          <div class="empty-state">
-            <h2>No matching silhouettes</h2>
-            <p>Try a different keyword or reset the category filter to browse all 10 styles.</p>
-            <button type="button" class="btn-secondary" id="resetFiltersBtn">Reset filters</button>
-          </div>
-        `;
-        const resetBtn = document.getElementById("resetFiltersBtn");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", () => {
-            state.category = "All";
-            state.search = "";
-            dom.searchInput.value = "";
-            dom.searchClear.classList.remove("visible");
-            renderTabs();
-            renderGallery();
-          });
-        }
-        return;
-      }
-
-      dom.grid.innerHTML = items.map((item) => `
-        <button type="button" class="card" data-id="${item.id}" aria-label="View styling notes for ${item.name}">
-          <div class="svg-stage">${item.svg}</div>
-          <div class="card-body">
-            <div class="card-top-row">
-              <span class="badge ${getBadgeClass(item.category)}">${item.category}</span>
-              <span class="maintenance-dot">${item.length}</span>
-            </div>
-            <h2 class="card-title">${item.name}</h2>
-            <p class="card-subtitle">${item.summary}</p>
-          </div>
-        </button>
-      `).join("");
-    }
-
-    function openModal(id) {
-      const visible = getFilteredStyles();
-      const idx = visible.findIndex((item) => item.id === id);
-      const item = idx >= 0 ? visible[idx] : HAIRSTYLES.find((h) => h.id === id);
-      if (!item) return;
-
-      state.activeModalId = item.id;
-      dom.modalSvgWrap.innerHTML = item.svg;
-      dom.modalTitle.textContent = item.name;
-      dom.modalCategoryBadge.textContent = item.category;
-      dom.modalCategoryBadge.className = `badge ${getBadgeClass(item.category)}`;
-      dom.modalLength.textContent = item.length;
-      dom.modalDescription.textContent = item.description;
-      dom.modalFaceShapes.innerHTML = item.faceShapes
-        .map((shape) => `<span class="shape-chip">${shape}</span>`)
-        .join("");
-      dom.modalMaintenanceLevel.textContent = item.maintenanceLevel;
-      dom.modalTrimCycle.textContent = item.trimCycle;
-      dom.modalMaintenanceNotes.textContent = item.maintenanceNotes;
-      dom.modalTip.textContent = item.tip;
-
-      const listLen = visible.length || HAIRSTYLES.length;
-      const displayIdx = idx >= 0 ? idx + 1 : HAIRSTYLES.findIndex((h) => h.id === item.id) + 1;
-      dom.modalCounter.textContent = `${displayIdx} / ${listLen}`;
-      const disableNav = listLen <= 1;
-      dom.modalPrev.disabled = disableNav;
-      dom.modalNext.disabled = disableNav;
-
-      dom.modal.classList.add("open");
-      dom.modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      dom.modalClose.focus({ preventScroll: true });
-    }
-
-    function closeModal() {
-      state.activeModalId = null;
-      dom.modal.classList.remove("open");
-      dom.modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    function stepModal(delta) {
-      const visible = getFilteredStyles();
-      if (visible.length <= 1 || !state.activeModalId) return;
-      const currentIdx = visible.findIndex((item) => item.id === state.activeModalId);
-      const nextIdx = (currentIdx + delta + visible.length) % visible.length;
-      openModal(visible[nextIdx].id);
-    }
-
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
-      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-      dom.themeIconSun.style.display = isDark ? "block" : "none";
-      dom.themeIconMoon.style.display = isDark ? "none" : "block";
-      dom.themeLabel.textContent = isDark ? "Light" : "Dark";
-      dom.themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-      dom.themeMeta.setAttribute("content", isDark ? "#111114" : "#f7f5f0");
-      try {
-        localStorage.setItem("hairstyle-theme", theme);
-      } catch (e) {}
-    }
-
-    function initTheme() {
-      let saved = null;
-      try {
-        saved = localStorage.getItem("hairstyle-theme");
-      } catch (e) {}
-      if (saved === "dark" || saved === "light") {
-        applyTheme(saved);
-      } else {
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        applyTheme(prefersDark ? "dark" : "light");
-      }
-    }
-
-    dom.tabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      state.category = btn.dataset.category;
-      renderTabs();
-      renderGallery();
-    });
-
-    dom.searchInput.addEventListener("input", () => {
-      state.search = dom.searchInput.value;
-      dom.searchClear.classList.toggle("visible", state.search.length > 0);
-      renderGallery();
-    });
-
-    dom.searchClear.addEventListener("click", () => {
-      state.search = "";
-      dom.searchInput.value = "";
-      dom.searchClear.classList.remove("visible");
-      renderGallery();
-      dom.searchInput.focus();
-    });
-
-    dom.grid.addEventListener("click", (e) => {
-      const card = e.target.closest(".card");
-      if (!card) return;
-      openModal(card.dataset.id);
-    });
-
-    dom.modalClose.addEventListener("click", closeModal);
-    dom.modalPrev.addEventListener("click", () => stepModal(-1));
-    dom.modalNext.addEventListener("click", () => stepModal(1));
-
-    dom.modal.addEventListener("click", (e) => {
-      if (e.target === dom.modal) closeModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (!state.activeModalId) return;
-      if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowLeft") stepModal(-1);
-      if (e.key === "ArrowRight") stepModal(1);
-    });
-
-    dom.themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    initTheme();
-    renderTabs();
-    renderGallery();
-  </script>
+  <script src="js/base.js"></script>
+  <script src="js/data-women-a.js"></script>
+  <script src="js/data-women-b.js"></script>
+  <script src="js/data-men.js"></script>
+  <script src="js/data-unisex.js"></script>
+  <script src="js/data-curly.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
